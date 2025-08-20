@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blox Fruits Build Spinner</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #0d1117;
+      color: #fff;
+    }
+    h1 {
+      color: #00ffcc;
+      margin-bottom: 20px;
+    }
+    .wheel-container {
+      margin: 40px auto;
+    }
+    canvas {
+      border: 8px solid #00ffcc;
+      border-radius: 50%;
+      background: #222;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #00ffcc;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #00ddaa;
+    }
+    .result {
+      margin-top: 10px;
+      font-size: 20px;
+      color: #ffcc00;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Blox Fruits Build Spinner</h1>
+
+  <div class="wheel-container">
+    <h2>Swords</h2>
+    <canvas id="swordWheel" width="300" height="300"></canvas><br>
+    <button onclick="spin('swords')">Spin Sword</button>
+    <div id="swordResult" class="result"></div>
+  </div>
+
+  <div class="wheel-container">
+    <h2>Guns</h2>
+    <canvas id="gunWheel" width="300" height="300"></canvas><br>
+    <button onclick="spin('guns')">Spin Gun</button>
+    <div id="gunResult" class="result"></div>
+  </div>
+
+  <div class="wheel-container">
+    <h2>Accessories</h2>
+    <canvas id="accWheel" width="300" height="300"></canvas><br>
+    <button onclick="spin('acc')">Spin Accessory</button>
+    <div id="accResult" class="result"></div>
+  </div>
+
+  <div class="wheel-container">
+    <h2>Fighting Styles</h2>
+    <canvas id="fightWheel" width="300" height="300"></canvas><br>
+    <button onclick="spin('fight')">Spin Style</button>
+    <div id="fightResult" class="result"></div>
+  </div>
+
+  <script>
+    // Item lists (you can customize here)
+    const items = {
+      swords: ["Dark Blade", "Rengoku", "Shisui", "Wando", "Saddi", "Spikey Trident"],
+      guns: ["Kabucha", "Acidum Rifle", "Bizarre Rifle", "Musket", "Serpent Bow"],
+      acc: ["Ghoul Mask", "Valkyrie Helm", "Holy Crown", "Hunter Cape", "Pale Scarf"],
+      fight: ["Superhuman", "Godhuman", "Death Step", "Dragon Talon", "Sharkman Karate"]
+    };
+
+    // Draw wheel function
+    function drawWheel(canvasId, list) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext("2d");
+      const arc = (2 * Math.PI) / list.length;
+
+      list.forEach((item, i) => {
+        const angle = i * arc;
+        ctx.beginPath();
+        ctx.fillStyle = i % 2 === 0 ? "#00ffcc" : "#006666";
+        ctx.moveTo(150, 150);
+        ctx.arc(150, 150, 150, angle, angle + arc);
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(150, 150);
+        ctx.rotate(angle + arc / 2);
+        ctx.fillStyle = "#fff";
+        ctx.font = "14px Arial";
+        ctx.textAlign = "right";
+        ctx.fillText(item, 140, 5);
+        ctx.restore();
+      });
+    }
+
+    // Draw all wheels
+    window.onload = () => {
+      drawWheel("swordWheel", items.swords);
+      drawWheel("gunWheel", items.guns);
+      drawWheel("accWheel", items.acc);
+      drawWheel("fightWheel", items.fight);
+    };
+
+    // Spin logic
+    function spin(category) {
+      const list = items[category];
+      const resultId = category + "Result";
+      const randomIndex = Math.floor(Math.random() * list.length);
+      const choice = list[randomIndex];
+      document.getElementById(resultId).innerText = "🎉 You got: " + choice + "!";
+    }
+  </script>
+</body>
+</html>
